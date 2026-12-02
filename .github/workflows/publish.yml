@@ -53,3 +53,23 @@ jobs:
           tags: ${{ steps.image.outputs.name }}:${{ github.sha }}
           build-args: |
             GIT_SHA=${{ github.sha }}
+  sbom:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Generar el SBOM
+        run: npm run sbom
+      - name: Guardar el SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: dist/sbom.cdx.json
