@@ -28,7 +28,7 @@
   "devDependencies": {
     "@cyclonedx/cyclonedx-npm": "^7.0.1",
     "@redocly/cli": "^1.0.0",
-    "@testcontainers/postgresql": "^10.0.0",
+    "@testcontainers/postgresql": "^12.2.2",
     "c8": "^12.0.0",
     "eslint": "^8.57.1",
     "mkdirp": "^3.0.1",
